@@ -1,0 +1,838 @@
+:root {
+  --creme: #F9EAE1;
+  --latte: #D7BFAE;
+  --cafe: #A17A60;
+  --menta: #CFE0C3;
+  --cinza: #756C5E;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background-color: var(--latte);
+}
+
+header {
+  background-color: rgba(215, 191, 174, 0.9);
+  /* latte com leve transparência */
+  backdrop-filter: blur(6px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--cafe);
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--cafe);
+  font-weight: 500;
+  transition: color 0.3s, border-color 0.3s;
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  color: var(--cinza);
+  border-bottom-color: var(--cafe);
+}
+
+
+main {
+  padding: 5rem 2rem 2rem;
+  text-align: center;
+  min-height: 100vh;
+  /* Para garantir que ocupe a tela toda */
+  box-sizing: border-box;
+  /* Para o padding funcionar com min-height */
+  scroll-margin-top: 3.5rem;
+
+  color: white;
+  background-image: url("/images/cafe.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+
+
+  /* --- FLEXBOX PARA CENTRALIZAR O CONTEÚDO --- */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* Responsividade */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Estilo para o botão "Call to Action" (CTA) */
+.cta-button {
+  display: inline-block;
+  /* Permite aplicar padding e margin */
+  background-color: var(--cafe);
+  color: var(--creme);
+  padding: 12px 24px;
+  margin-top: 2rem;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+  background-color: var(--cinza);
+  /* Escurece no hover */
+  transform: scale(1.05);
+  /* Efeito de zoom sutil */
+}
+
+#cardapio {
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem;
+  scroll-margin-top: 3.5rem;
+  color: black;
+
+}
+
+/* --- ESTILO DOS BOTÕES DE IMAGEM DE ABA (ABAS PRINCIPAIS) --- */
+
+/* Container dos botões de aba */
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  /* Mais espaço antes do conteúdo do cardápio */
+}
+
+/* Estilo de cada botão de imagem de aba */
+.tab-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: var(--creme);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  /* Sombra suave para a caixa */
+  width: 220px;
+
+}
+
+/* Estilo das imagens dentro dos botões de aba */
+.tab-link img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  /* Mais espaço entre a imagem e o texto */
+}
+
+/* Estilo do texto (span) dentro dos botões de aba */
+.tab-link span {
+  font-size: 1.1rem;
+  font-weight: 600;
+  /* Mais negrito */
+  color: var(--cafe);
+}
+
+/* Estilo do botão de aba quando o mouse passa por cima */
+.tab-link:hover {
+  background-color: var(--creme);
+  /* Mantém o fundo */
+  transform: translateY(-7px);
+  /* Efeito de "levantar" mais acentuado */
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+  /* Sombra mais visível */
+}
+
+.tab-link:hover span {
+  color: var(--cinza);
+  /* Muda a cor do texto no hover */
+}
+
+/* Estilo do botão de aba ATIVO */
+.tab-link.active {
+  background-color: var(--cafe);
+  /* Fundo cor de café */
+  transform: translateY(-3px) scale(1.02);
+  /* Leve zoom e levantada */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  /* Sombra forte para destacar */
+}
+
+.tab-link.active span {
+  color: var(--creme);
+  /* Texto branco no botão ativo */
+}
+
+/* --- ESTILO DOS ITENS INDIVIDUAIS DO CARDÁPIO --- */
+
+.tab-pane {
+  display: none;
+}
+
+/* Mostra o painel ATIVO em grid */
+.tab-pane.active {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* Min largura para 300px */
+  gap: 1rem;
+  /* Mais espaço entre os itens */
+  max-width: 1200px;
+  /* Limita a largura do grid para não ficar muito esticado */
+  margin: 0 auto;
+  /* Centraliza o grid */
+  align-items: start;
+}
+
+.item-menu {
+  background-color: var(--creme);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  /* Coloca a imagem em cima do texto */
+  align-items: center;
+  /* Centraliza os itens */
+  text-align: center;
+  /* Centraliza o texto */
+  box-sizing: border-box;
+  /* Efeito de transição para o hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.item-menu:hover {
+  transform: scale(1.03);
+  /* Expande o card em 3% */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  /* Sombra mais forte */
+}
+
+/* Estilo das imagens dentro de cada item do cardápio  */
+.item-menu img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  /* Espaço entre a imagem e o texto */
+}
+
+/* Container para as informações (título e descrição) */
+.item-info {
+  flex-grow: 1;
+  /* Ocupa o máximo de espaço possível */
+}
+
+.item-menu h4 {
+  margin: 0 0 0.25rem 0;
+  /* Espaçamento menor no título */
+  color: var(--cafe);
+  font-size: 1.15rem;
+  /* Tamanho do título do item */
+}
+
+.item-menu p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cinza);
+}
+
+/* Estilo do preço do item */
+.item-menu .price {
+  font-weight: bold;
+  color: var(--cafe);
+  /* Cor mais escura para o preço */
+  font-size: 1.1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+
+}
+
+/* Regras de responsividade para telas menores */
+@media (max-width: 768px) {
+  .menu-tabs {
+    flex-wrap: wrap;
+    /* Permite que os botões de aba quebrem a linha */
+    justify-content: space-around;
+    /* Distribui os botões */
+  }
+
+  .tab-link {
+    width: 180px;
+    /* Reduz a largura dos botões em telas menores */
+  }
+
+  .tab-link img {
+    height: 120px;
+  }
+}
+
+/* --- ESTILOS DO MODAL DE PRODUTO --- */
+
+/* O fundo escuro (overlay) */
+.modal-container {
+  display: none;
+  /* Escondido por padrão */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Fundo preto semi-transparente */
+
+  /* Para centralizar o conteúdo */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Classe que o JS vai adicionar para mostrar o modal */
+.modal-container.visible {
+  display: flex;
+}
+
+/* A caixa branca do modal */
+.modal-content {
+  background-color: var(--creme);
+  /* Usando sua cor! */
+  color: var(--cinza);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 700px;
+  /* Largura máxima */
+  position: relative;
+  /* Para o botão de fechar */
+}
+
+/* O botão 'X' de fechar */
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 2.5rem;
+  color: var(--cinza);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Organiza imagem e informações lado a lado */
+.modal-body {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.modal-body img {
+  width: 40%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.modal-info {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-info h3 {
+  color: var(--cafe);
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.modal-info p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Estilo do formulário interno */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-form label {
+  font-weight: 600;
+  color: var(--cafe);
+}
+
+.modal-form input[type="number"],
+.modal-form textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--latte);
+  border-radius: 5px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  /* Garante que o padding não quebre o layout */
+}
+
+.modal-form textarea {
+  resize: vertical;
+  /* Permite ao usuário aumentar a altura */
+  min-height: 80px;
+}
+
+/* Botão de adicionar ao carrinho */
+.modal-add-btn {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+
+/* --- Responsividade para o Modal --- */
+@media (max-width: 600px) {
+  .modal-body {
+    flex-direction: column;
+    /* Imagem em cima do texto em telas pequenas */
+  }
+
+  .modal-body img,
+  .modal-info {
+    width: 100%;
+  }
+}
+
+/* --- ESTILOS DO PREÇO E QUANTIDADE NO MODAL --- */
+
+/* Estilo do Preço */
+.modal-price {
+  font-size: 1.75rem;
+  /* Tamanho grande */
+  font-weight: bold;
+  color: var(--cafe);
+  /* Cor de café */
+  margin-bottom: 1.5rem;
+  /* Espaçamento */
+}
+
+/* Container dos botões de quantidade */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 130px;
+  /* Largura fixa e pequena */
+}
+
+/* Botões de + e - */
+.qtd-btn {
+  background-color: var(--cafe);
+  color: var(--creme);
+  border: none;
+  width: 35px;
+  /* Tamanho do botão */
+  height: 35px;
+  border-radius: 50%;
+  /* Deixa redondo */
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+  /* Alinha o texto do botão */
+  transition: background-color 0.2s;
+}
+
+.qtd-btn:hover {
+  background-color: var(--cinza);
+}
+
+/* O campo de número (agora só visor) */
+.modal-form input[type="number"]#modal-qtd {
+  width: 40px;
+  /* Largura bem pequena */
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border: 1px solid var(--latte);
+  background-color: #fff;
+  /* Remove as setas padrão do input[type=number] */
+}
+
+.modal-form input[type="number"]#modal-qtd::-webkit-outer-spin-button,
+.modal-form input[type="number"]#modal-qtd::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+/* --- ESTILOS DO CARRINHO DE COMPRAS --- */
+
+/* Badge de contagem no botão do header */
+#cart-toggle-btn {
+  position: relative;
+}
+
+#cart-count {
+  font-weight: bold;
+}
+
+/* A Sidebar do Carrinho (fundo e posição) */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  /* Começa escondido fora da tela */
+  width: 400px;
+  /* Largura do carrinho */
+  max-width: 90%;
+  height: 100vh;
+  background-color: var(--creme);
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+  z-index: 2000;
+  /* Acima de tudo, até do modal */
+  transition: right 0.4s ease-in-out;
+
+  /* Layout interno */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estado visível (controlado pelo JS) */
+.cart-sidebar.visible {
+  right: 0;
+}
+
+/* Cabeçalho do Carrinho */
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid var(--latte);
+}
+
+.cart-header h2 {
+  margin: 0;
+  color: var(--cafe);
+}
+
+.cart-close-btn {
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: var(--cinza);
+  cursor: pointer;
+}
+
+/* Container dos itens (para ter scroll) */
+.cart-items-container {
+  flex-grow: 1;
+  /* Ocupa todo o espaço disponível */
+  overflow-y: auto;
+  /* Adiciona scroll se os itens transbordarem */
+  padding: 1rem;
+}
+
+/* Cada item individual no carrinho */
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--latte);
+  position: relative;
+}
+
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item-info {
+  flex-grow: 1;
+}
+
+.cart-item-info h4 {
+  margin: 0 0 0.25rem 0;
+  color: var(--cafe);
+}
+
+.cart-item-price {
+  font-weight: bold;
+  color: var(--cinza);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.cart-item-specs {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  margin: 0 0 0.5rem 0;
+  font-style: italic;
+}
+
+/* Botão de deletar item */
+.cart-item-delete {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: #900;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Controle de quantidade DENTRO do carrinho */
+.cart-quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-quantity-control button {
+  background-color: var(--cafe);
+  color: var(--creme);
+  border: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cart-quantity-control span {
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0 0.25rem;
+  color: var(--cinza);
+}
+
+/* Rodapé do Carrinho */
+.cart-footer {
+  padding: 1.5rem;
+  border-top: 2px solid var(--latte);
+  background-color: #fff;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.cart-total strong {
+  color: var(--cafe);
+}
+
+.cart-total span {
+  font-weight: bold;
+  color: #000;
+}
+
+.cart-checkout-btn {
+  width: 100%;
+}
+
+/* --- ESTILOS DAS NOVAS SEÇÕES (SOBRE E CONTATO) --- */
+
+/* Estilo base para as novas seções, similar ao #cardapio */
+#sobre,
+#contato {
+  min-height: 100vh;
+  padding: 5rem 2rem 2rem;
+  /* Espaço no topo para o header fixo */
+  scroll-margin-top: 3.5rem;
+  /* Para o link do menu parar no lugar certo */
+  color: var(--cinza);
+  /* Texto escuro sobre fundo claro */
+  background-color: var(--latte);
+  /* Cor de fundo principal */
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Título das novas seções */
+#sobre h2,
+#contato h2 {
+  font-size: 2.5rem;
+  color: var(--cafe);
+  margin-bottom: 3rem;
+}
+
+#contato p {
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+/* --- Seção Sobre --- */
+.sobre-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.sobre-container img {
+  width: 45%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.sobre-container .sobre-texto {
+  width: 55%;
+}
+
+.sobre-container .sobre-texto p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Seção Contato --- */
+.contato-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contato-info,
+.contato-form {
+  width: 50%;
+  padding: 2rem;
+  background-color: var(--creme);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.contato-container h3 {
+  color: var(--cafe);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--latte);
+  padding-bottom: 0.5rem;
+}
+
+/* Lista de informações */
+.contato-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contato-info li {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.contato-info li strong {
+  color: var(--cafe);
+}
+
+/* Formulário */
+.contato-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--cafe);
+}
+
+.contato-form input[type="text"],
+.contato-form input[type="email"],
+.contato-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--latte);
+  border-radius: 5px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  box-sizing: border-box;
+  /* Importante */
+}
+
+.contato-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contato-form .cta-button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* --- Responsividade para Sobre e Contato --- */
+@media (max-width: 768px) {
+
+  .sobre-container,
+  .contato-container {
+    flex-direction: column;
+  }
+
+  .sobre-container img,
+  .sobre-container .sobre-texto,
+  .contato-info,
+  .contato-form {
+    width: 100%;
+  }
+
+  #sobre,
+  #contato {
+    padding: 4rem 1.5rem 1.5rem;
+    /* Ajuste para mobile */
+  }
+}

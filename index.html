@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+     
+    <meta charset="UTF-8">
+     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Cafeteria Latte</title>
+     
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+     
+      <header>
+        <div class="logo">☕ Café Latte</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#" id="cart-toggle-btn">🛒 Carrinho (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+     
+      <main id="inicio">
+            <h1>Bem-vindo à Cafeteria Latte</h1>
+            <h2>Experimente o sabor do aconchego com nossos cafés e doces artesanais.</h2>
+            <a href="#cardapio" class="cta-button">Conheça nosso cardápio</a>
+          </main>
+     
+     <section id="cardapio">
+        <h2>Nosso Cardápio</h2>
+
+        <div class="menu-tabs">
+            <button class="tab-link active" data-target="doces">
+                <img src="/images/doces.jpg" alt="Seção de Doces">
+                <span>Doces</span>
+            </button>
+            <button class="tab-link" data-target="salgados">
+                <img src="/images/salgados.jpg" alt="Seção de Salgados">
+                <span>Salgados</span>
+            </button>
+            <button class="tab-link" data-target="bebidas">
+                <img src="/images/bebidas.jpg" alt="Seção de Bebidas">
+                <span>Bebidas</span>
+            </button>
+        </div>
+
+        <div class="menu-content">
+
+            <div id="doces" class="tab-pane active">
+                <div class="item-menu">
+                    <img src="/images/doce1.jpg" alt="Bolo de Cenoura">
+                    <div class="item-info">
+                        <h4>Bolo de Cenoura</h4>
+                        <p>Com cobertura de brigadeiro artesanal.</p>
+                    </div>
+                    <span class="price">R$ 12,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/doce2.avif" alt="Cheesecake">
+                    <div class="item-info">
+                        <h4>Cheesecake de Frutas Vermelhas</h4>
+                        <p>Simplesmente perfeito.</p>
+                    </div>
+                    <span class="price">R$ 15,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/doce3.avif" alt="Torta de Limão">
+                    <div class="item-info">
+                        <h4>Torta de Limão</h4>
+                        <p>Refrescante e com merengue suíço.</p>
+                    </div>
+                    <span class="price">R$ 13,50</span>
+                </div>
+            </div>
+
+            <div id="salgados" class="tab-pane">
+                <div class="item-menu">
+                    <img src="/images/salgado1.jpg" alt="Pão de Queijo">
+                    <div class="item-info">
+                        <h4>Pão de Queijo</h4>
+                        <p>Porção com 6 unidades, feito na hora.</p>
+                    </div>
+                    <span class="price">R$ 8,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/salgado2.avif" alt="Croissant">
+                    <div class="item-info">
+                        <h4>Croissant de Presunto e Queijo</h4>
+                        <p>Massa folhada crocante.</p>
+                    </div>
+                    <span class="price">R$ 10,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/salgado3.jpg" alt="Coxinha">
+                    <div class="item-info">
+                        <h4>Coxinha de Frango</h4>
+                        <p>Clássica, com massa de batata.</p>
+                    </div>
+                    <span class="price">R$ 9,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/salgado4.jpg" alt="Empada de Frango">
+                    <div class="item-info">
+                        <h4>Empada de Frango</h4>
+                        <p>Massa que derrete na boca.</p>
+                    </div>
+                    <span class="price">R$ 9,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/salgado5.jpeg" alt="Misto Quente">
+                    <div class="item-info">
+                        <h4>Misto Quente</h4>
+                        <p>No pão de fermentação natural.</p>
+                    </div>
+                    <span class="price">R$ 12,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/salgado6.jpeg" alt="Mini Pizza">
+                    <div class="item-info">
+                        <h4>Mini Pizza</h4>
+                        <p>Sabor a escolher.</p>
+                    </div>
+                    <span class="price">R$ 10,00</span>
+                </div>
+            </div>
+            <div id="bebidas" class="tab-pane">
+                <div class="item-menu">
+                    <img src="/images/bebida1.avif" alt="Café Latte">
+                    <div class="item-info">
+                        <h4>Café Latte</h4>
+                        <p>Nosso clássico da casa.</p>
+                    </div>
+                    <span class="price">R$ 8,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/bebida2.avif" alt="Espresso">
+                    <div class="item-info">
+                        <h4>Espresso</h4>
+                        <p>Café forte e encorpado.</p>
+                    </div>
+                    <span class="price">R$ 6,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/bebida3.avif" alt="Cappucino">
+                    <div class="item-info">
+                        <h4>Capuccino</h4>
+                        <p>Com espuma de leite e canela.</p>
+                    </div>
+                    <span class="price">R$ 9,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/bebida4.jpg" alt="Suco de Laranja">
+                    <div class="item-info">
+                        <h4>Suco de Laranja</h4>
+                        <p>Natural, feito na hora.</p>
+                    </div>
+                    <span class="price">R$ 9,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/bebida5.avif" alt="Chocolate Quente">
+                    <div class="item-info">
+                        <h4>Chocolate Quente</h4>
+                        <p>Cremoso e com chantilly.</p>
+                    </div>
+                    <span class="price">R$ 12,00</span>
+                </div>
+                <div class="item-menu">
+                    <img src="/images/bebida6.jpg" alt="Água Mineral">
+                    <div class="item-info">
+                        <h4>Água Mineral</h4>
+                        <p>Com ou sem gás.</p>
+                    </div>
+                    <span class="price">R$ 5,00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <div class="sobre-container">
+
+            <img src="/images/cafeteria.avif" alt="Interior da Cafeteria Latte">
+
+            <div class="sobre-texto">
+                <p>Fundada em 2025, a Café Latte nasceu do sonho de criar um espaço acolhedor onde as pessoas pudessem
+                    desfrutar de cafés especiais e momentos de tranquilidade.</p>
+                <p>Nossa paixão é selecionar os melhores grãos, torrá-los com perfeição e preparar cada bebida com
+                    carinho. Mais do que uma cafeteria, somos um ponto de encontro. Um lugar para ler um bom livro,
+                    trabalhar, ou simplesmente conversar.</p>
+                <p>Venha nos visitar e sinta-se em casa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>Entre em Contato</h2>
+        <p>Adoraríamos ouvir de você! Seja para feedbacks, reservas ou apenas para dizer oi.</p>
+
+        <div class="contato-container">
+            <div class="contato-info">
+                <h3>Informações</h3>
+                <ul>
+                    <li><strong>📍 Endereço:</strong> Rua das Flores, 123, Centro</li>
+                    <li><strong>📞 Telefone:</strong> (48) 99999-8888</li>
+                    <li><strong>📧 Email:</strong> contato@cafelatte.com</li>
+                    <li><strong>🕒 Horário:</strong> Seg. a Sáb, das 09:00 às 19:00</li>
+                </ul>
+            </div>
+
+            <form class="contato-form">
+                <h3>Mande uma Mensagem</h3>
+
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+                <button type="submit" class="cta-button">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+    <div class="modal-container" id="produto-modal">
+        <div class="modal-content">
+
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+
+            <div class="modal-body">
+                <img src="" alt="Imagem do Produto" id="modal-img">
+
+                <div class="modal-info">
+                    <h3 id="modal-title">Nome do Produto</h3>
+                    <p id="modal-desc">Descrição do produto aqui.</p>
+
+                    <span class="modal-price" id="modal-price">R$ 0,00</span>
+
+                    <div class="modal-form">
+
+                        <label for="modal-qtd">Quantidade:</label>
+                        <div class="quantity-control">
+                            <button type="button" class="qtd-btn" id="qtd-minus">-</button>
+                            <input type="number" id="modal-qtd" value="1" min="1" readonly>
+                            <button type="button" class="qtd-btn" id="qtd-plus">+</button>
+                        </div>
+
+                        <label for="modal-specs">Especificações (opcional):</label>
+                        <textarea id="modal-specs" placeholder="Ex: sem presunto, ponto da carne, etc."></textarea>
+
+                        <button class="cta-button modal-add-btn">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Meu Carrinho</h2>
+            <button class="cart-close-btn" id="cart-close-btn">&times;</button>
+        </div>
+
+        <div class="cart-items-container" id="cart-items-container">
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cart-total-price">R$ 0,00</span>
+            </div>
+            <button class="cta-button cart-checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+</body>
+
+</html>
